@@ -141,12 +141,29 @@ def make_trainer(**kw):
     return Trainer(**kw)
 
 
+def special_tokens(tok) -> tuple[list[int], list[int]]:
+    """(prefix, suffix) special-token ids the tokenizer wraps a single text with, e.g. [CLS] ... [SEP].
+
+    Found by comparing a probe text encoded with and without special tokens, so it works for
+    any tokenizer and any transformers version (v5 tokenizers dropped
+    build_inputs_with_special_tokens / num_special_tokens_to_add).
+    """
+    probe = "personality essay probe"
+    bare = tok(probe, add_special_tokens=False)["input_ids"]
+    full = tok(probe, add_special_tokens=True)["input_ids"]
+    for i in range(len(full) - len(bare) + 1):
+        if full[i:i + len(bare)] == bare:
+            return list(full[:i]), list(full[i + len(bare):])
+    raise ValueError("Could not locate special tokens for this tokenizer")
+
+
 def encode(df: pd.DataFrame, tok, max_len: int, mode: str, stride: int):
     """Tokenise essays -> (datasets.Dataset, essay index per row, stats)."""
     from datasets import Dataset
 
-    budget = max_len - tok.num_special_tokens_to_add(pair=False)
-    enc = tok(df["TEXT"].tolist(), add_special_tokens=False, truncation=False, verbose=False)["input_ids"]
+    prefix, suffix = special_tokens(tok)
+    budget = max_len - len(prefix) - len(suffix)
+    enc = tok(df["TEXT"].tolist(), add_special_tokens=False, truncation=False)["input_ids"]
     labels = df[C.TRAITS].to_numpy(dtype=np.float32)
     rows = {"input_ids": [], "attention_mask": [], "labels": []}
     owner, n_long = [], 0
@@ -154,7 +171,7 @@ def encode(df: pd.DataFrame, tok, max_len: int, mode: str, stride: int):
         n_long += len(ids) > budget
         pieces = [head_tail(ids, budget)] if mode == "headtail" else chunk_windows(ids, budget, stride)
         for piece in pieces:
-            full = tok.build_inputs_with_special_tokens(piece)
+            full = prefix + list(piece) + suffix
             rows["input_ids"].append(full)
             rows["attention_mask"].append([1] * len(full))
             rows["labels"].append([float(v) for v in labels[i]])
