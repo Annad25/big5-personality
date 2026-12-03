@@ -1,0 +1,15 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+pandas==3.0.5
+numpy==2.5.3
+scikit-learn==1.9.1
+scipy==1.18.1
+transformers==5.25.1
+accelerate==1.16.0
+datasets==5.2.0
+torch==2.15.0
+sentence-transformers
+google-genai
+openai
+python-dotenv
+statsmodels
+pytest

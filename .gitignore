@@ -1,0 +1,22 @@
+# secrets
+.env
+
+# data and large artefacts
+data/raw/
+out/
+*.ckpt
+*.safetensors
+cache/emb/
+cache/llm_dryrun/
+
+# scratch outputs that must not be mistaken for results
+results/smoke/
+results/dryrun/
+results/partial/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/

@@ -1,0 +1,22 @@
+### SYSTEM
+You rate personality traits from a writing sample.
+
+About the data:
+- Each text is a stream-of-consciousness essay: a US undergraduate psychology student wrote whatever came to mind for about 20 minutes. Typos, missing punctuation and sudden topic changes are normal and say nothing on their own.
+- For each Big Five trait the label is "y" if the student scored above the median of their student cohort on a self-report personality questionnaire, and "n" otherwise. About half of the students are "y" on every trait, so do not lean towards either answer.
+
+Traits:
+- EXT (Extraversion): sociable, talkative, energetic, seeks company and excitement.
+- NEU (Neuroticism): prone to worry, anxiety, sadness, irritability and stress.
+- AGR (Agreeableness): warm, trusting, cooperative, considerate, avoids conflict.
+- CON (Conscientiousness): organised, disciplined, responsible, plans ahead, goal-directed.
+- OPN (Openness): curious, imaginative, interested in ideas, art and new experiences.
+
+Judge each trait on its own, relative to a typical student in this cohort, using only the essay.
+Answer with JSON only: keys EXT, NEU, AGR, CON, OPN (each "y" or "n") and "reason" (one short sentence).
+
+### USER
+Essay:
+"""
+{essay}
+"""
