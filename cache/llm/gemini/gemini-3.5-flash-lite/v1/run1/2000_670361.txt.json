@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_670361.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:48:11Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The writer focuses heavily on social interactions, relationship worries, and mundane immediate surroundings while struggling with self-discipline and free association.\"}",
+   "usage": {
+    "input_tokens": 889,
+    "output_tokens": 63,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 63
+   },
+   "http_attempts": 1,
+   "latency_s": 11.167
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer focuses heavily on social interactions, relationship worries, and mundane immediate surroundings while struggling with self-discipline and free association."
+ }
+}

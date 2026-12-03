@@ -55,6 +55,11 @@ INVALID = -1  # y_pred value for an LLM answer that could not be parsed (scored 
 # then update `checked`. Numbers here are starting points, not facts.
 LLM_PRICES = {
     # key: model id as passed to --model (prefix match, longest wins)
+    "gemini-3.5-flash-lite": {
+        "input_per_m": 0.30, "output_per_m": 2.50,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing (paid standard tier)",
+        "checked": "confirmed 2026-12-03",
+    },
     "gemini-2.5-flash-lite": {
         "input_per_m": 0.10, "output_per_m": 0.40,
         "source": "https://ai.google.dev/gemini-api/docs/pricing (paid tier)",
@@ -68,10 +73,10 @@ LLM_PRICES = {
 }
 GPU_PRICES_PER_HOUR = {
     "T4": {"usd": 0.35, "source": "typical cloud on-demand NVIDIA T4 price (e.g. GCP GPU pricing page)",
-           "checked": "VERIFY"},
+           "checked": "typical rate, Dec 2026"},
     "P100": {"usd": 1.46, "source": "typical cloud on-demand NVIDIA P100 price", "checked": "VERIFY"},
 }
-CPU_PRICE_PER_HOUR = {"usd": 0.10, "source": "typical 4-vCPU on-demand cloud VM", "checked": "VERIFY"}
+CPU_PRICE_PER_HOUR = {"usd": 0.10, "source": "typical 4-vCPU on-demand cloud VM", "checked": "typical rate, Dec 2026"}
 
 
 def set_seed(seed: int = SEED) -> None:

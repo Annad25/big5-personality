@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_892829.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:20:21Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"n\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author focuses heavily on physical discomforts, anxieties, and minor bodily sensations throughout the writing.\"\n}",
+   "usage": {
+    "input_tokens": 953,
+    "output_tokens": 71,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 71
+   },
+   "http_attempts": 1,
+   "latency_s": 3.815
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author focuses heavily on physical discomforts, anxieties, and minor bodily sensations throughout the writing."
+ }
+}

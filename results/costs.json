@@ -1,0 +1,98 @@
+{
+  "baseline_emb": {
+    "usd_per_1000": 0.006518350709907764,
+    "seconds_per_1000": 67.04589301619414,
+    "device": "Tesla T4",
+    "price": {
+      "usd": 0.35,
+      "source": "typical cloud on-demand NVIDIA T4 price (e.g. GCP GPU pricing page)",
+      "checked": "typical rate, Dec 2026"
+    },
+    "basis": "67 s per 1,000 essays on T4 at USD 0.35/h (typical rate, Dec 2026)"
+  },
+  "baseline_majority": {
+    "usd_per_1000": 0.0,
+    "seconds_per_1000": 0.0,
+    "device": "cpu",
+    "price": {
+      "usd": 0.1,
+      "source": "typical 4-vCPU on-demand cloud VM",
+      "checked": "typical rate, Dec 2026"
+    },
+    "basis": "0.0 s per 1,000 essays on CPU at USD 0.1/h (typical rate, Dec 2026)"
+  },
+  "baseline_random": {
+    "usd_per_1000": 0.0,
+    "seconds_per_1000": 0.0,
+    "device": "cpu",
+    "price": {
+      "usd": 0.1,
+      "source": "typical 4-vCPU on-demand cloud VM",
+      "checked": "typical rate, Dec 2026"
+    },
+    "basis": "0.0 s per 1,000 essays on CPU at USD 0.1/h (typical rate, Dec 2026)"
+  },
+  "baseline_tfidf": {
+    "usd_per_1000": 0.00013544385931170638,
+    "seconds_per_1000": 4.87597893522143,
+    "device": "cpu",
+    "price": {
+      "usd": 0.1,
+      "source": "typical 4-vCPU on-demand cloud VM",
+      "checked": "typical rate, Dec 2026"
+    },
+    "basis": "4.9 s per 1,000 essays on CPU at USD 0.1/h (typical rate, Dec 2026)"
+  },
+  "finetuned_ModernBERT-base_headtail1536_s42": {
+    "usd_per_1000": 0.004869382796867672,
+    "seconds_per_1000": 50.085080196353196,
+    "device": "Tesla T4",
+    "price": {
+      "usd": 0.35,
+      "source": "typical cloud on-demand NVIDIA T4 price (e.g. GCP GPU pricing page)",
+      "checked": "typical rate, Dec 2026"
+    },
+    "basis": "50 s per 1,000 essays on T4 at USD 0.35/h (typical rate, Dec 2026)",
+    "one_time_training_usd": 0.07141084844794447,
+    "train_seconds": 734.5115840360004
+  },
+  "finetuned_ettin-encoder-150m_headtail1536_s42": {
+    "usd_per_1000": 0.004923481144568168,
+    "seconds_per_1000": 50.64152034412973,
+    "device": "Tesla T4",
+    "price": {
+      "usd": 0.35,
+      "source": "typical cloud on-demand NVIDIA T4 price (e.g. GCP GPU pricing page)",
+      "checked": "typical rate, Dec 2026"
+    },
+    "basis": "51 s per 1,000 essays on T4 at USD 0.35/h (typical rate, Dec 2026)",
+    "one_time_training_usd": 0.07062540128330555,
+    "train_seconds": 726.432698914
+  },
+  "llm_gemini_v1_run1": {
+    "usd_per_1000": 0.48923900000000003,
+    "model_id": "gemini-3.5-flash-lite",
+    "mean_input_tokens": 1048.505,
+    "mean_billable_output_tokens": 69.875,
+    "price": {
+      "input_per_m": 0.3,
+      "output_per_m": 2.5,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing (paid standard tier)",
+      "checked": "confirmed 2026-12-03"
+    },
+    "basis": "1049 in + 70 out tokens/essay at USD 0.3 / 2.5 per M tokens (paid list price, confirmed 2026-12-03)"
+  },
+  "llm_gemini_v1_run2": {
+    "usd_per_1000": 0.4912515000000001,
+    "model_id": "gemini-3.5-flash-lite",
+    "mean_input_tokens": 1048.505,
+    "mean_billable_output_tokens": 70.68,
+    "price": {
+      "input_per_m": 0.3,
+      "output_per_m": 2.5,
+      "source": "https://ai.google.dev/gemini-api/docs/pricing (paid standard tier)",
+      "checked": "confirmed 2026-12-03"
+    },
+    "basis": "1049 in + 71 out tokens/essay at USD 0.3 / 2.5 per M tokens (paid list price, confirmed 2026-12-03)"
+  }
+}

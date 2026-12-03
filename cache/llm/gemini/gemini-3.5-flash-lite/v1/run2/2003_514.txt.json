@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2003_514.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:27:43Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The writer is expressive, reflective, somewhat critical, organized in completing tasks, and deeply engaged in analyzing human behavior and social structures.\"}",
+   "usage": {
+    "input_tokens": 1323,
+    "output_tokens": 64,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 64
+   },
+   "http_attempts": 1,
+   "latency_s": 0.836
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer is expressive, reflective, somewhat critical, organized in completing tasks, and deeply engaged in analyzing human behavior and social structures."
+ }
+}

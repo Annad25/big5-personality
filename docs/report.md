@@ -1,72 +1,62 @@
-# Predicting Big Five traits from student essays
+> Markdown copy of the submitted report, [report.docx](report.docx). The Word file is the version to read; tables below are generated from the same numbers as `results/results_table.md`.
 
-> DRAFT. Fill every `{{...}}` from `results/results_table.md` / `results/metrics.json` after the Kaggle run.
-> Keep to two pages.
+# Predicting Big Five Personality Traits from Student Essays
 
-## Choices and why
+Take-home assignment: results, choices and decision · Shashank · December 2026 · Code: [github.com/Annad25/big5-personality](https://github.com/Annad25/big5-personality)
 
-**Split.** One split, made once and committed (`data/splits.csv`): 70% train, 10% validation, 20% test
-({{n_test}} essays), stratified on the combination of all five labels so each split has the same trait balance.
-All tuning (regularisation, epochs, thresholds, prompt wording) used train/validation only. The test set was
-predicted once per approach.
+I compared three ways of predicting the five traits (y/n each) from 2,467 student essays: a simple baseline, a small model I fine-tuned, and a large LLM used only with a prompt. One evaluation script scores all three on the same held-out essays; every number here comes from files in the repo.
 
-**Baseline.** TF-IDF on word 1–2-grams + logistic regression, one model per trait, C chosen by 5-fold
-cross-validation on train+validation. Majority-class and random predictors shown as floors.
+## 1. Choices and why
 
-**Fine-tuned model.** `jhu-clsp/ettin-encoder-150m`, a 150M-parameter encoder with the ModernBERT architecture,
-fully fine-tuned with one 5-output head on a free Kaggle T4 (fp16, 4 epochs max, early stopping on validation macro-F1).
+-   **Split.** 70/10/20 train/validation/test, stratified on the full 5-trait label combination, seed 42, written once to data/splits.csv and committed. The 494 test essays were used only for final predictions. Regularisation, epochs, thresholds and the prompt were all chosen on train/validation.
 
-**Long essays.** Median essay ≈ 750 tokens; classic 512-token models would see only 19% of essays whole.
-Ettin reads 1,536 tokens, which covers 98.5% of essays completely. For the remaining 1.5% we keep the first
-quarter and the last three quarters of the budget (head+tail truncation). {{If run: RoBERTa with 512-token
-overlapping chunks averaged per essay scored ...}}
+-   **Baseline.** TF-IDF (word 1–2-grams) + logistic regression, one model per trait, C picked by 5-fold cross-validation on train+validation. I also ran sentence embeddings (all-mpnet-base-v2, averaged over \~200-word chunks) + LR, plus majority and random rows as floors.
 
-**LLM.** {{exact model id}} on the free tier, temperature 0, JSON schema output. The prompt explains that labels
-mean "above the median of this student cohort", that about half of students are "y" on each trait, and gives
-a one-line definition per trait. Written and checked on 20 training essays only. Run on {{N}} test essays
-(stratified sample), twice.
+-   **Fine-tuned model.** jhu-clsp/ettin-encoder-150m (ModernBERT architecture): full fine-tuning with one 5-output head, learning rate 3e-5, effective batch 16, up to 4 epochs, best epoch by validation macro-F1, fp16 on one free Kaggle T4 (about 12 minutes). An encoder suits a classification task and is cheaper to train and serve than a generative model. ModernBERT-base with the same settings was my comparison.
 
-**Extra checks.** Macro-F1 (so always predicting one class cannot look good), 95% bootstrap intervals,
-exact McNemar tests between approaches on the same essays, predicted "y" rate per trait, invalid LLM answers
-counted as wrong.
+-   **Long essays.** The median essay is about 750 tokens, so a 512-token model sees only 19% of essays in full. Ettin handles long input, so I used 1,536 tokens, which covers 98.5% of essays completely. For the 1.2% that are longer I keep the first quarter and the last three quarters of the budget (head + tail). I preferred this over chunking, because each chunk inherits labels its text may not show.
 
-## Results
+-   **LLM prompt.** Gemini 3.5 Flash-Lite on the free tier, temperature 0, JSON-schema output. The prompt explains the data (20-minute stream-of-consciousness essays by US undergraduates), says “y” means above the cohort median on a self-report questionnaire and that roughly half are “y”, and gives a one-line definition per trait. I checked it on 20 training essays only and did not change it after any test output. It ran on 200 test essays (stratified sample), twice.
 
-{{paste the main table for the LLM subset view, and the full-test rows for baseline and fine-tuned}}
+-   **Extra checks.** Macro-F1 (always answering “y” scores 0.33, so accuracy alone can mislead), predicted “y” rate per trait, 95% bootstrap intervals, exact McNemar tests between approaches on the same essays, and invalid LLM answers counted as wrong (there were none).
 
-| Approach | Essays tested | Accuracy (EXT / NEU / AGR / CON / OPN) | F1 (EXT / NEU / AGR / CON / OPN) | Cost per 1,000 essays |
-|---|---|---|---|---|
-| Baseline | | | | |
-| Fine-tuned model | | | | |
-| Large LLM | | | | |
+## 2. Results
 
-**LLM consistency:** {{x%}} of essays got the same answer on all five traits across two runs; per-trait agreement {{...}}.
+| Approach                           | Essays tested | Accuracy (EXT / NEU / AGR / CON / OPN) | F1 (EXT / NEU / AGR / CON / OPN) | Cost per 1,000 essays          |
+|----------------------------------------|-------------------|--------------------------------------------|--------------------------------------|------------------------------------|
+| Baseline: TF-IDF + logistic regression | 494               | 0.56 / 0.55 / 0.55 / 0.57 / 0.62           | 0.55 / 0.54 / 0.54 / 0.57 / 0.62     | ≈ USD 0.0001 (CPU)                    |
+| Fine-tuned: Ettin encoder 150M         | 494               | 0.55 / 0.56 / 0.57 / 0.57 / 0.64           | 0.55 / 0.55 / 0.57 / 0.57 / 0.63     | USD 0.005 (+ USD 0.07 one-time training) |
+| Large LLM: Gemini 3.5 Flash-Lite       | 200               | 0.59 / 0.57 / 0.60 / 0.56 / 0.58           | 0.54 / 0.53 / 0.59 / 0.55 / 0.58     | USD 0.49                              |
 
-How to read this: with {{n}} test essays a 95% interval is about ±4–5 accuracy points; on the {{N}}-essay LLM
-subset about ±7–10. {{Say plainly which differences are and are not significant (McNemar p-values).}}
+**LLM consistency:** over two identical runs, all five traits matched for 69.5% of essays; per-trait agreement was 0.90–0.94 (mean 0.93). Cost basis: LLM 1,049 input + 70 output tokens per essay at USD 0.30 / USD 2.50 per million (paid list price, Dec 2026); fine-tuned 51 s per 1,000 essays on a T4 at USD 0.35/hour; baseline 4.9 s per 1,000 essays on CPU.
 
-## What did not work
+How to read this: 95% intervals are about ±4.5 points on 494 essays and ±7 points on 200. Every learned approach beats the majority floor by 5–7 points, but none is reliably better than another. Among the paired McNemar tests between real approaches, only one had p &lt; 0.05 (Ettin vs TF-IDF on Openness, p = 0.02), fewer than chance alone would give across \~100 tests. Openness is the easiest trait (0.62–0.64). Gemini's predictions are skewed: it answers “y” to Extraversion and Neuroticism for about 80% of essays and to Conscientiousness for only 31%, which is why its F1 is lower than its accuracy (table below).
 
-{{e.g. tuned thresholds vs 0.5, chunked RoBERTa, prompt variants tried on train essays, anything that failed}}
+| Same 200 test essays      | Mean accuracy | Mean macro-F1 | Pred. “y” rate EXT / NEU | Pred. “y” rate CON |
+|-------------------------------|-------------------|-------------------|------------------------------|------------------------|
+| Majority class (floor)        | 0.516             | 0.340             | 1.00 / 0.00                  | 1.00                   |
+| TF-IDF + LR                   | 0.566             | 0.562             | 0.58 / 0.48                  | 0.56                   |
+| Sentence embeddings + LR      | 0.591             | 0.588             | 0.51 / 0.53                  | 0.53                   |
+| Fine-tuned Ettin 150M         | 0.580             | 0.577             | 0.54 / 0.64                  | 0.51                   |
+| Fine-tuned ModernBERT-base    | 0.581             | 0.579             | 0.51 / 0.49                  | 0.42                   |
+| Gemini 3.5 Flash-Lite (run 1) | 0.581             | 0.558             | 0.81 / 0.80                  | 0.31                   |
 
-## Decision
+## 3. What did not work
 
-**1. Production pick.** {{answer, including "none" if that is the honest answer, with the reasons: accuracy
-barely above chance, cost, consistency, data control}}
+-   Fine-tuning gave no gain over the cheap sentence-embedding baseline, and ModernBERT-base performed the same as Ettin. Validation F1 was still rising at epoch 4, but I did not extend training after seeing test results.
 
-**2. Limits.**
-- Labels are median splits of a self-report questionnaire within one student cohort: a person near the median
-  is labelled by a coin flip of measurement noise, which caps achievable accuracy.
-- Small test set; most differences between approaches are within noise.
-- One population (US psychology undergraduates, one writing task); no reason to expect transfer to other text.
-- The essays dataset is public and old; the LLM may have seen it in pretraining.
-- No demographic data, so no fairness check was possible.
-- Free-tier Gemini prompts may be used by Google for training: not acceptable for real user data.
-- Inferring personality for hiring or similar decisions is high-risk under the EU AI Act.
+-   The prompt's “about half are y” instruction did not stop Gemini's skew. Fixing it would need more prompt iteration on training essays, which I kept out of scope.
 
-**3. With four more weeks.** {{e.g. better labels (continuous scores), more data and domains, calibration,
-fairness audit, repeated seeds and cross-validation for tighter intervals, human baseline}}
+-   OpenRouter's free models were my first choice for the LLM, but their daily request caps meant the 420 calls would take several days, so I switched to the Gemini free tier. Gemini's frequent 503 “overloaded” errors were absorbed by retries and a disk cache, with no answers lost.
 
-## AI tools used
+-   The first Kaggle run crashed because transformers v5 removed a tokenizer method I used; I replaced it with a version-independent approach.
 
-{{list}}
+## 4. Decision
+
+1.  **Which one for production?** None of them, for any decision that affects a person. At about 58% accuracy per trait, roughly two in five labels are wrong, and the three approaches are statistically indistinguishable. If the product needs only a low-stakes, opt-in signal (for example, team-level aggregates), I would ship sentence embeddings + LR. It is as accurate as the others, costs less than one cent per thousand essays, is deterministic and straightforward to monitor, and keeps user text within our own infrastructure. I would not ship the LLM: about 100 times the cost of the fine-tuned model, a different label on at least one trait for 30% of essays on a repeat call, a clear bias towards “y” on EXT/NEU, and free-tier prompts that the provider may use for training, which is not acceptable for user data. The fine-tuned encoder adds GPU serving and retraining work for no accuracy gain.
+
+2.  **Limits of these results.** The labels are median splits of a self-report questionnaire, so labels for people near the median are close to arbitrary, which limits the accuracy any model can reach. The data is one population and one writing task (US psychology undergraduates), with no evidence it transfers to workplace or Indian English text. The test set is small (±4–7 points), fine-tuning used a single seed, and GPU training is not bit-exact. The essays have been public for years, so the LLM may have seen them in pretraining. There are no demographics, so I could not check fairness. Personality inference for hiring is high-risk under the EU AI Act, and under India's DPDP Act this text is personal data that needs consent and a clear purpose.
+
+3.  **With four more weeks.** Week 1: better targets. Use continuous trait scores instead of median splits, with calibrated probabilities and an estimate of the label-noise ceiling. Week 2: tighter evaluation. Repeated cross-validation over all data with 3–5 seeds and mean ± sd, longer training with proper early stopping, and LoRA on a 1–3B instruct model as one more comparison. Week 3: in-domain data with consent, transfer tests and error analysis. Week 4: a fairness audit with consented demographics, an “abstain when unsure” option, monitoring and a model card.
+
+**AI tools used:** Claude Code (Anthropic), to write most of the pipeline code and tests from my plan and to debug the Kaggle run; Gemini (Google), for background research, though it was not reliable enough: it produced several incorrect facts, so I verified everything I used against primary sources; and Gemini 3.5 Flash-Lite as the large LLM evaluated in Step 3. I reviewed the code and checked every output myself.

@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_647168.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:23:04Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author is highly sociable and active, focusing on daily plans and friends while finding it hard to stay focused on academics.\"\n}",
+   "usage": {
+    "input_tokens": 797,
+    "output_tokens": 76,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 76
+   },
+   "http_attempts": 1,
+   "latency_s": 0.742
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author is highly sociable and active, focusing on daily plans and friends while finding it hard to stay focused on academics."
+ }
+}

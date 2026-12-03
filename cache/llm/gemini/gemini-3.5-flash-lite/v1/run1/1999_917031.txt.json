@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_917031.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:44:54Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The writer is social and involved in Greek life, generally positive and organized despite minor setbacks, and expresses a genuine interest in academic material.\"}",
+   "usage": {
+    "input_tokens": 943,
+    "output_tokens": 65,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 65
+   },
+   "http_attempts": 1,
+   "latency_s": 2.094
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer is social and involved in Greek life, generally positive and organized despite minor setbacks, and expresses a genuine interest in academic material."
+ }
+}

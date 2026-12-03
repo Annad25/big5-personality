@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_324101.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:07:28Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"n\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The writer expresses severe depressive symptoms, emotional distress, and loneliness while heavily focusing on interpersonal relationships and feelings of inadequacy.\"}",
+   "usage": {
+    "input_tokens": 1126,
+    "output_tokens": 61,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 61
+   },
+   "http_attempts": 2,
+   "latency_s": 1.892
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer expresses severe depressive symptoms, emotional distress, and loneliness while heavily focusing on interpersonal relationships and feelings of inadequacy."
+ }
+}

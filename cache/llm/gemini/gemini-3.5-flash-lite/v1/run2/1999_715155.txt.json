@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_715155.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:12:20Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The writer focuses heavily on lifelong friendships and emotional attachment, showing high extraversion and agreeableness with some emotional vulnerability.\"\n}",
+   "usage": {
+    "input_tokens": 676,
+    "output_tokens": 75,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 75
+   },
+   "http_attempts": 1,
+   "latency_s": 3.664
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer focuses heavily on lifelong friendships and emotional attachment, showing high extraversion and agreeableness with some emotional vulnerability."
+ }
+}

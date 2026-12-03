@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_095727.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:21:58Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"n\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The author expresses frequent anxiety, worry about relationships and self-doubt, while showing introspection and interest in art and ideas.\"\n}",
+   "usage": {
+    "input_tokens": 1634,
+    "output_tokens": 76,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 76
+   },
+   "http_attempts": 1,
+   "latency_s": 1.613
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The author expresses frequent anxiety, worry about relationships and self-doubt, while showing introspection and interest in art and ideas."
+ }
+}

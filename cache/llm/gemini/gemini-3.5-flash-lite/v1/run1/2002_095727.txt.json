@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_095727.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:52:05Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"n\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"y\", \"reason\": \"The writer expresses frequent anxieties, interpersonal worries, and self-doubt, while also reflecting deeply on relationships and personal thoughts.\"}",
+   "usage": {
+    "input_tokens": 1634,
+    "output_tokens": 62,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 62
+   },
+   "http_attempts": 1,
+   "latency_s": 3.181
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer expresses frequent anxieties, interpersonal worries, and self-doubt, while also reflecting deeply on relationships and personal thoughts."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_737632.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:32:20Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author demonstrates high extraversion and conscientiousness regarding goals, but is prone to frustration and conflict with roommates.\"\n}",
+   "usage": {
+    "input_tokens": 855,
+    "output_tokens": 74,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 74
+   },
+   "http_attempts": 1,
+   "latency_s": 12.535
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The author demonstrates high extraversion and conscientiousness regarding goals, but is prone to frustration and conflict with roommates."
+ }
+}

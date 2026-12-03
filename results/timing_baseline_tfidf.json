@@ -1,0 +1,10 @@
+{
+  "approach": "baseline_tfidf",
+  "n_essays": 494,
+  "seconds": 2.4087335939993864,
+  "seconds_per_1000": 4.87597893522143,
+  "device": "cpu",
+  "cpu": "x86_64",
+  "n_cpus": 4,
+  "includes": "TF-IDF transform + 5 LR predict_proba"
+}

@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2003_515.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:27:44Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author expresses high stress and homesickness, while showing an outgoing and organized nature regarding college life.\"\n}",
+   "usage": {
+    "input_tokens": 1124,
+    "output_tokens": 72,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 72
+   },
+   "http_attempts": 1,
+   "latency_s": 2.971
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The author expresses high stress and homesickness, while showing an outgoing and organized nature regarding college life."
+ }
+}

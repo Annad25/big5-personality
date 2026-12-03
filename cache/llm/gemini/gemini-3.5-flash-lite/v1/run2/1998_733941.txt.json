@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_733941.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:08:38Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author demonstrates high conscientiousness through careful planning and responsibility, alongside extraversion in multitasking with friends.\"\n}",
+   "usage": {
+    "input_tokens": 520,
+    "output_tokens": 72,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 72
+   },
+   "http_attempts": 1,
+   "latency_s": 7.597
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The author demonstrates high conscientiousness through careful planning and responsibility, alongside extraversion in multitasking with friends."
+ }
+}

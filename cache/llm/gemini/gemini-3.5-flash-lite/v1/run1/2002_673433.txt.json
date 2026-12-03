@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_673433.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:33:49Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The writer is highly sociable and focuses on friends, concerts, and relationships, indicating high extraversion and agreeableness.\"\n}",
+   "usage": {
+    "input_tokens": 1364,
+    "output_tokens": 75,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 75
+   },
+   "http_attempts": 1,
+   "latency_s": 3.55
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer is highly sociable and focuses on friends, concerts, and relationships, indicating high extraversion and agreeableness."
+ }
+}

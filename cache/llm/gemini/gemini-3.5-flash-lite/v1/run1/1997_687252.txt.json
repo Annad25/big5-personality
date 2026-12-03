@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_687252.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:35:56Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer is expressive and scattered, showing high openness and neuroticism with low conscientiousness.\"\n}",
+   "usage": {
+    "input_tokens": 1205,
+    "output_tokens": 70,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 70
+   },
+   "http_attempts": 1,
+   "latency_s": 3.851
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer is expressive and scattered, showing high openness and neuroticism with low conscientiousness."
+ }
+}

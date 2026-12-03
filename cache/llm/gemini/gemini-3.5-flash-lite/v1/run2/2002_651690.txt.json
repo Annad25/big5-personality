@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_651690.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:23:05Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The author is socially active in fraternities, easygoing about messiness, and friendly towards roommates despite minor annoyances.\"}",
+   "usage": {
+    "input_tokens": 903,
+    "output_tokens": 62,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 62
+   },
+   "http_attempts": 1,
+   "latency_s": 10.173
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author is socially active in fraternities, easygoing about messiness, and friendly towards roommates despite minor annoyances."
+ }
+}

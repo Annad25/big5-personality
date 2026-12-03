@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_044829.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:41:52Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer shows sociable and organized tendencies while reflecting thoughtfully on life and relationships.\"\n}",
+   "usage": {
+    "input_tokens": 1412,
+    "output_tokens": 67,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 67
+   },
+   "http_attempts": 2,
+   "latency_s": 2.119
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer shows sociable and organized tendencies while reflecting thoughtfully on life and relationships."
+ }
+}

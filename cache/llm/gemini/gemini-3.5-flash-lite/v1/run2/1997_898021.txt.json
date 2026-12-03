@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_898021.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:05:46Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer shows high neuroticism through paranoia and anxiety, extraversion in social interactions, and openness through desires to travel and work as a producer.\"\n}",
+   "usage": {
+    "input_tokens": 866,
+    "output_tokens": 81,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 81
+   },
+   "http_attempts": 1,
+   "latency_s": 4.464
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer shows high neuroticism through paranoia and anxiety, extraversion in social interactions, and openness through desires to travel and work as a producer."
+ }
+}

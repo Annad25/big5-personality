@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_732894.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:04:10Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The writer discusses a mix of academic pressures, cultural interests, and movies while maintaining a balanced and reflective tone.\"}",
+   "usage": {
+    "input_tokens": 854,
+    "output_tokens": 60,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 60
+   },
+   "http_attempts": 1,
+   "latency_s": 0.733
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer discusses a mix of academic pressures, cultural interests, and movies while maintaining a balanced and reflective tone."
+ }
+}

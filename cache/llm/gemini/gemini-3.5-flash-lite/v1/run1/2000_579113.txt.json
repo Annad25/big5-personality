@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_579113.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:47:19Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The student exhibits high stress and curiosity about various topics while maintaining academic goals and social interests.\"}",
+   "usage": {
+    "input_tokens": 823,
+    "output_tokens": 56,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 56
+   },
+   "http_attempts": 1,
+   "latency_s": 2.697
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The student exhibits high stress and curiosity about various topics while maintaining academic goals and social interests."
+ }
+}

@@ -227,7 +227,7 @@ def run_base(name: str) -> str | None:
 
 
 def discover(preds_dir: Path) -> dict[str, Path]:
-    files = sorted(Path(preds_dir).glob("preds_*.csv"))
+    files = sorted(Path(preds_dir).glob("preds_*.csv"), key=lambda p: p.name)  # same order on every OS
     return {f.stem[len("preds_"):]: f for f in files}
 
 

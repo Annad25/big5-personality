@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2003_65.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:57:46Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"n\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The student expresses significant stress, fatigue, and frustration with roommates and coursework while diligently working on assignments.\"\n}",
+   "usage": {
+    "input_tokens": 959,
+    "output_tokens": 72,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 72
+   },
+   "http_attempts": 2,
+   "latency_s": 0.911
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The student expresses significant stress, fatigue, and frustration with roommates and coursework while diligently working on assignments."
+ }
+}

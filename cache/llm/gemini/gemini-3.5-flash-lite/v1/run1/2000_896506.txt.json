@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_896506.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:50:55Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"n\", \"reason\": \"The author exhibits high neuroticism through strong feelings of stress, sadness, and self-doubt, alongside conscientiousness regarding grades and career goals.\"}",
+   "usage": {
+    "input_tokens": 1112,
+    "output_tokens": 66,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 66
+   },
+   "http_attempts": 1,
+   "latency_s": 1.578
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The author exhibits high neuroticism through strong feelings of stress, sadness, and self-doubt, alongside conscientiousness regarding grades and career goals."
+ }
+}

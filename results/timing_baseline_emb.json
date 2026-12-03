@@ -1,0 +1,9 @@
+{
+  "approach": "baseline_emb",
+  "n_essays": 494,
+  "seconds": 33.12067114999991,
+  "seconds_per_1000": 67.04589301619414,
+  "device": "Tesla T4",
+  "model": "sentence-transformers/all-mpnet-base-v2",
+  "includes": "sentence encoding of test essays + LR"
+}

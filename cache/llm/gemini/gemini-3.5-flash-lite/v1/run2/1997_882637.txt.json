@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_882637.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:05:33Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The writer focuses on social connections, family nostalgia, and daily routine while showing some anxiety and low organization.\"}",
+   "usage": {
+    "input_tokens": 882,
+    "output_tokens": 59,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 59
+   },
+   "http_attempts": 1,
+   "latency_s": 8.854
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer focuses on social connections, family nostalgia, and daily routine while showing some anxiety and low organization."
+ }
+}

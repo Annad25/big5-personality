@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_559949.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:42:35Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"n\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author displays high anxiety and fear of failure, coupled with feelings of fatigue, aimlessness, and a struggle with laziness.\"\n}",
+   "usage": {
+    "input_tokens": 815,
+    "output_tokens": 77,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 77
+   },
+   "http_attempts": 1,
+   "latency_s": 0.953
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author displays high anxiety and fear of failure, coupled with feelings of fatigue, aimlessness, and a struggle with laziness."
+ }
+}

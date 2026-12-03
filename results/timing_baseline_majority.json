@@ -1,0 +1,9 @@
+{
+  "approach": "baseline_majority",
+  "n_essays": 494,
+  "seconds": 0.0,
+  "seconds_per_1000": 0.0,
+  "device": "cpu",
+  "cpu": "x86_64",
+  "n_cpus": 4
+}

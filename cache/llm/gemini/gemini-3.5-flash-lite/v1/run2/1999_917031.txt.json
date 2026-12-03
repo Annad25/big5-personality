@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_917031.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:13:52Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The writer is socially active in a sorority, generally optimistic, organized despite a minor slip, and expresses genuine interest in academic psychology.\"}",
+   "usage": {
+    "input_tokens": 943,
+    "output_tokens": 65,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 65
+   },
+   "http_attempts": 1,
+   "latency_s": 10.11
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer is socially active in a sorority, generally optimistic, organized despite a minor slip, and expresses genuine interest in academic psychology."
+ }
+}

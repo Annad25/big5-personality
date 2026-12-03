@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_692095.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:11:36Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The writer focuses heavily on social connections, friendships, and a romantic backstory, demonstrating high extraversion and agreeableness without deep intellectual exploration.\"}",
+   "usage": {
+    "input_tokens": 747,
+    "output_tokens": 65,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 65
+   },
+   "http_attempts": 2,
+   "latency_s": 1.772
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer focuses heavily on social connections, friendships, and a romantic backstory, demonstrating high extraversion and agreeableness without deep intellectual exploration."
+ }
+}

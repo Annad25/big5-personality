@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_732617.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:48:58Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"n\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The writer focuses on feelings of sadness, isolation, and anxiety about schoolwork, while showing little engagement with social activities or intellectual pursuits.\"}",
+   "usage": {
+    "input_tokens": 728,
+    "output_tokens": 65,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 65
+   },
+   "http_attempts": 1,
+   "latency_s": 16.863
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer focuses on feelings of sadness, isolation, and anxiety about schoolwork, while showing little engagement with social activities or intellectual pursuits."
+ }
+}

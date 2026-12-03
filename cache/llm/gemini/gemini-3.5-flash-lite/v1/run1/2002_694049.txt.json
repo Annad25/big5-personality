@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_694049.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:53:35Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The writer discusses social experiences and homesickness with a conversational tone, admitting to procrastination and mild stress.\"}",
+   "usage": {
+    "input_tokens": 1311,
+    "output_tokens": 58,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 58
+   },
+   "http_attempts": 1,
+   "latency_s": 12.006
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer discusses social experiences and homesickness with a conversational tone, admitting to procrastination and mild stress."
+ }
+}

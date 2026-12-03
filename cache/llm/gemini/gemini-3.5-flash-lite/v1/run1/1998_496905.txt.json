@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_496905.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:39:03Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"n\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The author expresses deep emotional pain, frequent worry, and existential thoughts reflecting high neuroticism alongside an analytical and philosophical mindset.\"}",
+   "usage": {
+    "input_tokens": 756,
+    "output_tokens": 62,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 62
+   },
+   "http_attempts": 3,
+   "latency_s": 7.978
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The author expresses deep emotional pain, frequent worry, and existential thoughts reflecting high neuroticism alongside an analytical and philosophical mindset."
+ }
+}

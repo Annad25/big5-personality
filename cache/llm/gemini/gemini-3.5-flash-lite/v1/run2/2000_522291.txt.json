@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_522291.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:16:06Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author exhibits extremely high anxiety, stress, and self-reported nervousness about schoolwork, alongside complaining about the task and environment.\"\n}",
+   "usage": {
+    "input_tokens": 1234,
+    "output_tokens": 78,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 78
+   },
+   "http_attempts": 1,
+   "latency_s": 21.396
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author exhibits extremely high anxiety, stress, and self-reported nervousness about schoolwork, alongside complaining about the task and environment."
+ }
+}

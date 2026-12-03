@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_896506.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:20:56Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author displays high neuroticism through frequent worrying and sadness, high conscientiousness via a strong desire for a 4.0 GPA, and extraversion by engaging in campus organizations and social settings.\"\n}",
+   "usage": {
+    "input_tokens": 1112,
+    "output_tokens": 91,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 91
+   },
+   "http_attempts": 1,
+   "latency_s": 11.049
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The author displays high neuroticism through frequent worrying and sadness, high conscientiousness via a strong desire for a 4.0 GPA, and extraversion by engaging in campus organizations and social settings."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_813544.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:49:27Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The student expresses high homesickness and worry about academics and weight, showing elevated neuroticism and low organization, alongside strong social ties indicating extraversion.\"}",
+   "usage": {
+    "input_tokens": 1416,
+    "output_tokens": 67,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 67
+   },
+   "http_attempts": 2,
+   "latency_s": 3.754
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The student expresses high homesickness and worry about academics and weight, showing elevated neuroticism and low organization, alongside strong social ties indicating extraversion."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_870332.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:09:21Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The writer shows signs of high anxiety and worry, talks extensively about social relationships and dating, but displays somewhat disorganized thinking and lacks deep intellectual exploration.\"\n}",
+   "usage": {
+    "input_tokens": 747,
+    "output_tokens": 81,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 81
+   },
+   "http_attempts": 1,
+   "latency_s": 0.911
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer shows signs of high anxiety and worry, talks extensively about social relationships and dating, but displays somewhat disorganized thinking and lacks deep intellectual exploration."
+ }
+}

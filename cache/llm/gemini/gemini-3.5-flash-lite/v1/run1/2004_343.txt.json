@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2004_343.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:34:30Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The student expresses a sociable nature, creative interests in art and media, and a relaxed, unstructured approach to tasks.\"\n}",
+   "usage": {
+    "input_tokens": 1299,
+    "output_tokens": 75,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 75
+   },
+   "http_attempts": 1,
+   "latency_s": 5.451
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The student expresses a sociable nature, creative interests in art and media, and a relaxed, unstructured approach to tasks."
+ }
+}

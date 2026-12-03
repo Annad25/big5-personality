@@ -7,9 +7,9 @@ Predicts five binary traits (EXT, NEU, AGR, CON, OPN: above or below the cohort 
 |---|---|---|
 | 1 | Baseline: TF-IDF + logistic regression (plus majority/random floors, optional sentence-embedding variant) | `src/baseline.py` |
 | 2 | Fine-tuned encoder: `jhu-clsp/ettin-encoder-150m` (ModernBERT architecture), 1,536-token input, head+tail truncation | `src/finetune.py` |
-| 3 | Large LLM used as-is (Gemini Flash-Lite, free tier), prompt only, run twice for consistency | `src/llm_eval.py` |
+| 3 | Large LLM used as-is (Gemini 3.5 Flash-Lite, free tier, temperature 0), prompt only, run twice for consistency | `src/llm_eval.py` |
 
-The write-up is in `docs/report.md`; the generated tables are in `results/results_table.md`.
+The two-page report is [`docs/report.docx`](docs/report.docx) (Markdown copy: [`docs/report.md`](docs/report.md)); all generated tables are in [`results/results_table.md`](results/results_table.md).
 
 ## How the pieces fit
 
@@ -103,12 +103,27 @@ use `--max-calls` and rerun the next day: cached answers are never re-requested)
 
 Seed: `42` everywhere (`src/config.py`). Splits: `data/splits.csv`, stratified on the 5-trait label combination.
 
+## Results at a glance
+
+Mean over the five traits, on the same 200 test essays (full tables, intervals and paired tests in `results/results_table.md`):
+
+| Approach | Mean accuracy | Mean macro-F1 | Cost per 1,000 essays |
+|---|---|---|---|
+| Majority class (floor) | 0.516 | 0.340 | – |
+| Baseline: TF-IDF + LR | 0.566 | 0.562 | USD 0.0001 |
+| Baseline: sentence embeddings + LR | 0.591 | 0.588 | USD 0.0065 |
+| Fine-tuned: Ettin 150M | 0.580 | 0.577 | USD 0.005 (+ USD 0.07 training) |
+| Large LLM: Gemini 3.5 Flash-Lite | 0.581 | 0.558 | USD 0.49 |
+
+All learned approaches beat the floor by 5–7 points; none is reliably better than another (95% intervals about ±7 points).
+Gemini gave identical answers on all five traits for 69.5% of essays across two runs.
+
 ## Cost estimates
 
 `src/report_table.py` computes cost per 1,000 essays from measured numbers: mean tokens per essay × the provider's
 **paid** list price for the LLM; measured T4 inference seconds × a typical on-demand T4 hourly price for the
 fine-tuned model (training listed separately); measured CPU seconds for the baseline. The prices live in
-`src/config.py` and are marked `VERIFY`: check them on the pricing pages on the day you report and record the date.
+`src/config.py`: Gemini 3.5 Flash-Lite at USD 0.30 / 2.50 per million input / output tokens (paid tier, confirmed 2026-12-03); T4 and CPU hourly rates are typical on-demand figures.
 
 ## Versions
 
@@ -118,5 +133,6 @@ fine-tune log (`results/train_log_*.json`) records Python, torch, transformers, 
 
 ## AI tools used
 
-* Claude Code: scaffolding and writing the pipeline code, tests and README from my build plan; I reviewed and ran it.
-* (add any others, and what you checked by hand)
+* Claude Code (Anthropic): wrote most of the pipeline code, tests and README from my build plan, and helped debug the Kaggle run. I reviewed the code and checked every output.
+* Gemini (Google): background research. It was not reliable enough (it produced several incorrect facts), so everything I used was verified against primary sources.
+* Gemini 3.5 Flash-Lite: the large LLM evaluated in Step 3 (not used to write code or text).

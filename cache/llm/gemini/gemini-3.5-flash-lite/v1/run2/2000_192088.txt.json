@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_192088.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:15:39Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The student expresses a high level of anxiety about upcoming classes and travel logistics while focusing on family and responsibilities.\"\n}",
+   "usage": {
+    "input_tokens": 660,
+    "output_tokens": 74,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 74
+   },
+   "http_attempts": 1,
+   "latency_s": 7.265
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The student expresses a high level of anxiety about upcoming classes and travel logistics while focusing on family and responsibilities."
+ }
+}

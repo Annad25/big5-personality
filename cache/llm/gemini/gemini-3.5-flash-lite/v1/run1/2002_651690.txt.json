@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2002_651690.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:53:22Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The author is socially active in fraternities and gets along well with others, showing extraversion and agreeableness despite a messy living space.\"}",
+   "usage": {
+    "input_tokens": 903,
+    "output_tokens": 65,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 65
+   },
+   "http_attempts": 1,
+   "latency_s": 2.935
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author is socially active in fraternities and gets along well with others, showing extraversion and agreeableness despite a messy living space."
+ }
+}

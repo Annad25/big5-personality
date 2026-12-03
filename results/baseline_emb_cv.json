@@ -1,0 +1,23 @@
+{
+  "model": "sentence-transformers/all-mpnet-base-v2",
+  "EXT": {
+    "best_C": 0.001,
+    "cv_macro_f1_mean": 0.5780079014222856
+  },
+  "NEU": {
+    "best_C": 0.0003,
+    "cv_macro_f1_mean": 0.5944438943281212
+  },
+  "AGR": {
+    "best_C": 0.001,
+    "cv_macro_f1_mean": 0.5536822577169038
+  },
+  "CON": {
+    "best_C": 0.0003,
+    "cv_macro_f1_mean": 0.5773842371081876
+  },
+  "OPN": {
+    "best_C": 0.003,
+    "cv_macro_f1_mean": 0.6242727171392399
+  }
+}

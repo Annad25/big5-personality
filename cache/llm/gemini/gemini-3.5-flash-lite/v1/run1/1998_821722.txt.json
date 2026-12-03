@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_821722.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:40:21Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"n\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The student is highly social and active in fraternities and sports, but struggles with organization, financial budgeting, and romantic relationships.\"}",
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 63,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 63
+   },
+   "http_attempts": 1,
+   "latency_s": 0.893
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The student is highly social and active in fraternities and sports, but struggles with organization, financial budgeting, and romantic relationships."
+ }
+}

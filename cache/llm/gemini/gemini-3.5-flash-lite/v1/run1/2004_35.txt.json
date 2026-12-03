@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2004_35.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:00:55Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"y\",\n  \"reason\": \"The author reflects on the transition to college, expressing both stress and excitement while showing high self-awareness and organizational thoughts about schoolwork.\"\n}",
+   "usage": {
+    "input_tokens": 606,
+    "output_tokens": 79,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 79
+   },
+   "http_attempts": 1,
+   "latency_s": 1.233
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The author reflects on the transition to college, expressing both stress and excitement while showing high self-awareness and organizational thoughts about schoolwork."
+ }
+}

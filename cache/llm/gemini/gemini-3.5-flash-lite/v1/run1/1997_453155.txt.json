@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_453155.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:35:00Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"y\", \"OPN\": \"n\", \"reason\": \"The writer focuses heavily on personal anxieties, social life, and managing independence with a somewhat self-absorbed and worried tone.\"}",
+   "usage": {
+    "input_tokens": 774,
+    "output_tokens": 62,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 62
+   },
+   "http_attempts": 1,
+   "latency_s": 2.447
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The writer focuses heavily on personal anxieties, social life, and managing independence with a somewhat self-absorbed and worried tone."
+ }
+}

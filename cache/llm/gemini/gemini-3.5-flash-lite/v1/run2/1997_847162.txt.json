@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_847162.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:05:20Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"n\", \"reason\": \"The writer is socially focused, worries about academics and health, and is diligent about completing homework.\"}",
+   "usage": {
+    "input_tokens": 1164,
+    "output_tokens": 57,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 57
+   },
+   "http_attempts": 1,
+   "latency_s": 2.735
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The writer is socially focused, worries about academics and health, and is diligent about completing homework."
+ }
+}

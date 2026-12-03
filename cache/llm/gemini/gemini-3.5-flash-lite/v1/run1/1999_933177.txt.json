@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_933177.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:44:57Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author is socially active and confident but expresses prejudiced views and shows little academic or reflective depth.\"\n}",
+   "usage": {
+    "input_tokens": 775,
+    "output_tokens": 71,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 71
+   },
+   "http_attempts": 1,
+   "latency_s": 4.93
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author is socially active and confident but expresses prejudiced views and shows little academic or reflective depth."
+ }
+}

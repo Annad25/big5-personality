@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_578686.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:08:25Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"n\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer reflects on personal growth, societal differences, and restores an old car with their father.\"\n}",
+   "usage": {
+    "input_tokens": 665,
+    "output_tokens": 71,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 71
+   },
+   "http_attempts": 1,
+   "latency_s": 6.176
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer reflects on personal growth, societal differences, and restores an old car with their father."
+ }
+}

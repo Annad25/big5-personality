@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_536125.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:16:30Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"n\", \"AGR\": \"y\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The student is sociable and goal-oriented with an optimistic, philosophical outlook on life.\"}",
+   "usage": {
+    "input_tokens": 853,
+    "output_tokens": 55,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 55
+   },
+   "http_attempts": 1,
+   "latency_s": 6.526
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The student is sociable and goal-oriented with an optimistic, philosophical outlook on life."
+ }
+}

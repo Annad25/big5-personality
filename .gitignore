@@ -20,3 +20,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .ipynb_checkpoints/
+
+# downloaded bundles
+*.zip

@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2003_33.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:26:54Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"y\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer expresses strong anxieties about relationships, values hard work and goals, and shares varied stream-of-consciousness thoughts openly.\"\n}",
+   "usage": {
+    "input_tokens": 1255,
+    "output_tokens": 77,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 77
+   },
+   "http_attempts": 1,
+   "latency_s": 6.499
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer expresses strong anxieties about relationships, values hard work and goals, and shares varied stream-of-consciousness thoughts openly."
+ }
+}

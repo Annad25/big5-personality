@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_821722.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:09:04Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"n\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The author is very active in multiple organizations and social scenes, but struggles with personal relationships and admits to leading people on.\"\n}",
+   "usage": {
+    "input_tokens": 972,
+    "output_tokens": 76,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 76
+   },
+   "http_attempts": 1,
+   "latency_s": 0.938
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The author is very active in multiple organizations and social scenes, but struggles with personal relationships and admits to leading people on."
+ }
+}

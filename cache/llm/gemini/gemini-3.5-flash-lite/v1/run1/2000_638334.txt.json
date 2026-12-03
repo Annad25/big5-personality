@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_638334.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:33:19Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"n\", \"OPN\": \"y\", \"reason\": \"The writer is social and expressive, anxious about various responsibilities, somewhat critical of others, disorganised, and open to creative activities and new experiences.\"}",
+   "usage": {
+    "input_tokens": 1337,
+    "output_tokens": 68,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 68
+   },
+   "http_attempts": 1,
+   "latency_s": 1.294
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer is social and expressive, anxious about various responsibilities, somewhat critical of others, disorganised, and open to creative activities and new experiences."
+ }
+}

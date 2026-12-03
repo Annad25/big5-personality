@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_129388.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:45:46Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer discusses socializing, getting sick, emotional distress, and her appreciation for philosophy and creative writing.\"\n}",
+   "usage": {
+    "input_tokens": 1315,
+    "output_tokens": 72,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 72
+   },
+   "http_attempts": 1,
+   "latency_s": 6.242
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer discusses socializing, getting sick, emotional distress, and her appreciation for philosophy and creative writing."
+ }
+}

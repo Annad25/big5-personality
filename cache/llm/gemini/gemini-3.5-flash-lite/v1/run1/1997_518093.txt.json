@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_518093.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:35:32Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer is sociable, worries about grades and university fees, wants to help others, struggles with self-discipline, and reflects openly on various ideas.\"\n}",
+   "usage": {
+    "input_tokens": 1070,
+    "output_tokens": 82,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 82
+   },
+   "http_attempts": 1,
+   "latency_s": 1.073
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer is sociable, worries about grades and university fees, wants to help others, struggles with self-discipline, and reflects openly on various ideas."
+ }
+}

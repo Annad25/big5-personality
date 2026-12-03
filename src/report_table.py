@@ -59,8 +59,8 @@ def cost_of(name: str, rdir: Path) -> dict:
         usd = (mean_in * price["input_per_m"] + mean_out * price["output_per_m"]) / 1e6 * 1000
         return {"usd_per_1000": usd, "model_id": model_id, "mean_input_tokens": mean_in,
                 "mean_billable_output_tokens": mean_out, "price": price,
-                "basis": f"{mean_in:.0f} in + {mean_out:.0f} out tokens/essay at ${price['input_per_m']}/"
-                         f"${price['output_per_m']} per M (paid list price, {price['checked']})"}
+                "basis": f"{mean_in:.0f} in + {mean_out:.0f} out tokens/essay at USD {price['input_per_m']} / "
+                         f"{price['output_per_m']} per M tokens (paid list price, {price['checked']})"}
     f = rdir / f"timing_{name}.json"
     if not f.exists():
         return {"usd_per_1000": None, "basis": f"missing {f.name}"}
@@ -70,7 +70,7 @@ def cost_of(name: str, rdir: Path) -> dict:
     if gk:
         price = C.GPU_PRICES_PER_HOUR[gk]
         out = {"usd_per_1000": secs * price["usd"] / 3600, "seconds_per_1000": secs, "device": t["device"],
-               "price": price, "basis": f"{secs:.0f} s per 1,000 essays on {gk} at ${price['usd']}/h ({price['checked']})"}
+               "price": price, "basis": f"{secs:.0f} s per 1,000 essays on {gk} at USD {price['usd']}/h ({price['checked']})"}
         log = rdir / f"train_log_{name[len('finetuned_'):]}.json"
         if log.exists():
             tr = json.loads(log.read_text())["train_seconds"]
@@ -79,15 +79,15 @@ def cost_of(name: str, rdir: Path) -> dict:
         return out
     price = C.CPU_PRICE_PER_HOUR
     return {"usd_per_1000": secs * price["usd"] / 3600, "seconds_per_1000": secs, "device": "cpu",
-            "price": price, "basis": f"{secs:.1f} s per 1,000 essays on CPU at ${price['usd']}/h ({price['checked']})"}
+            "price": price, "basis": f"{secs:.1f} s per 1,000 essays on CPU at USD {price['usd']}/h ({price['checked']})"}
 
 
 def _usd(x) -> str:
     if x is None:
         return "n/a"
     if x < 0.01:
-        return f"${x:.4f}"
-    return f"${x:.2f}"
+        return f"USD {x:.4f}"
+    return f"USD {x:.2f}"
 
 
 def five(a: dict, key: str) -> str:

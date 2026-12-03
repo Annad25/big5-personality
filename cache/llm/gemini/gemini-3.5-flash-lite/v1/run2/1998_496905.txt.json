@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_496905.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:08:00Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"n\",\n  \"NEU\": \"y\",\n  \"AGR\": \"n\",\n  \"CON\": \"y\",\n  \"OPN\": \"y\",\n  \"reason\": \"The author expresses intense worry, existential distress, and self-doubt, reflecting high neuroticism alongside philosophical contemplation of life and duty.\"\n}",
+   "usage": {
+    "input_tokens": 756,
+    "output_tokens": 78,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 78
+   },
+   "http_attempts": 1,
+   "latency_s": 7.553
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The author expresses intense worry, existential distress, and self-doubt, reflecting high neuroticism alongside philosophical contemplation of life and duty."
+ }
+}

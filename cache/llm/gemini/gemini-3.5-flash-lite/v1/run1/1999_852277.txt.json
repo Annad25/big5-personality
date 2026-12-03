@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1999_852277.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:33:03Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"y\",\n  \"reason\": \"The writer is focused on socializing, managing stress about loved ones with cancer, values relationships, plans ahead with tasks, and expresses deep curiosity and emotional reflection.\"\n}",
+   "usage": {
+    "input_tokens": 1033,
+    "output_tokens": 83,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 83
+   },
+   "http_attempts": 2,
+   "latency_s": 4.685
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer is focused on socializing, managing stress about loved ones with cancer, values relationships, plans ahead with tasks, and expresses deep curiosity and emotional reflection."
+ }
+}

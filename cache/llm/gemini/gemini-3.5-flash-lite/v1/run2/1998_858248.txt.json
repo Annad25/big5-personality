@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_858248.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:09:14Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"y\", \"CON\": \"n\", \"OPN\": \"y\", \"reason\": \"The writer displays high extraversion through enjoying parties and groups, neuroticism via headaches and worry, agreeableness through casual social musings, low conscientiousness by struggling to stay on task, and openness through imaginative career desires.\"}",
+   "usage": {
+    "input_tokens": 794,
+    "output_tokens": 82,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 82
+   },
+   "http_attempts": 1,
+   "latency_s": 5.176
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer displays high extraversion through enjoying parties and groups, neuroticism via headaches and worry, agreeableness through casual social musings, low conscientiousness by struggling to stay on task, and openness through imaginative career desires."
+ }
+}

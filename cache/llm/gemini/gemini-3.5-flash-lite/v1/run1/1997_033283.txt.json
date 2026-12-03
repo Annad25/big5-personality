@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1997_033283.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:34:47Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"y\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"y\",\n  \"reason\": \"The author is emotionally volatile and self-reflective, showing high neuroticism, openness, and empathy along with disorganization.\"\n}",
+   "usage": {
+    "input_tokens": 921,
+    "output_tokens": 76,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 76
+   },
+   "http_attempts": 1,
+   "latency_s": 2.757
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The author is emotionally volatile and self-reflective, showing high neuroticism, openness, and empathy along with disorganization."
+ }
+}

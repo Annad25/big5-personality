@@ -1,0 +1,31 @@
+{
+ "AUTHID": "1998_261656.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 2,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T15:07:23Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"n\", \"OPN\": \"y\", \"reason\": \"The writer expresses strong insecurities, worries about the future, negative judgments of others, and an openness to exploring different career paths and life philosophies.\"}",
+   "usage": {
+    "input_tokens": 1427,
+    "output_tokens": 66,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 66
+   },
+   "http_attempts": 1,
+   "latency_s": 0.932
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "y",
+  "reason": "The writer expresses strong insecurities, worries about the future, negative judgments of others, and an openness to exploring different career paths and life philosophies."
+ }
+}

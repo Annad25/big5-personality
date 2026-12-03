@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_911587.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:51:02Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"n\",\n  \"OPN\": \"n\",\n  \"reason\": \"The writer expresses strong familial warmth and admiration for her brother while showing some insecurity about trying new things.\"\n}",
+   "usage": {
+    "input_tokens": 733,
+    "output_tokens": 72,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 72
+   },
+   "http_attempts": 1,
+   "latency_s": 1.881
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The writer expresses strong familial warmth and admiration for her brother while showing some insecurity about trying new things."
+ }
+}

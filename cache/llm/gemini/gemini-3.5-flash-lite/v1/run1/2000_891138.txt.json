@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2000_891138.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:50:18Z",
+ "attempts": [
+  {
+   "raw_text": "{\n  \"EXT\": \"y\",\n  \"NEU\": \"n\",\n  \"AGR\": \"y\",\n  \"CON\": \"y\",\n  \"OPN\": \"n\",\n  \"reason\": \"The writer balances a demanding work schedule and long commute while maintaining a relationship and expressing high conscientiousness.\"\n}",
+   "usage": {
+    "input_tokens": 912,
+    "output_tokens": 72,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 72
+   },
+   "http_attempts": 2,
+   "latency_s": 1.118
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "n",
+  "AGR": "y",
+  "CON": "y",
+  "OPN": "n",
+  "reason": "The writer balances a demanding work schedule and long commute while maintaining a relationship and expressing high conscientiousness."
+ }
+}

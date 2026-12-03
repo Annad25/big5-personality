@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2004_286.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:59:39Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"n\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"n\", \"OPN\": \"n\", \"reason\": \"The author expresses high frustration with people and ongoing stress regarding work, fitness, and life circumstances.\"}",
+   "usage": {
+    "input_tokens": 798,
+    "output_tokens": 57,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 57
+   },
+   "http_attempts": 2,
+   "latency_s": 11.816
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "n",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "n",
+  "OPN": "n",
+  "reason": "The author expresses high frustration with people and ongoing stress regarding work, fitness, and life circumstances."
+ }
+}

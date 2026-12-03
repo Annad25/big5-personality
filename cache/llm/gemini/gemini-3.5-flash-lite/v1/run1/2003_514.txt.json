@@ -1,0 +1,31 @@
+{
+ "AUTHID": "2003_514.txt",
+ "provider": "gemini",
+ "model_id": "gemini-3.5-flash-lite",
+ "prompt_version": "v1",
+ "run_id": 1,
+ "temperature": 0.0,
+ "timestamp": "2026-12-03T14:57:20Z",
+ "attempts": [
+  {
+   "raw_text": "{\"EXT\": \"y\", \"NEU\": \"y\", \"AGR\": \"n\", \"CON\": \"y\", \"OPN\": \"y\", \"reason\": \"The writer is articulate, self-reflective, and analytical about social institutions, demonstrating high openness and conscientiousness alongside critical attitudes toward others.\"}",
+   "usage": {
+    "input_tokens": 1323,
+    "output_tokens": 65,
+    "reasoning_tokens": 0,
+    "billable_output_tokens": 65
+   },
+   "http_attempts": 1,
+   "latency_s": 3.235
+  }
+ ],
+ "status": "ok",
+ "parsed": {
+  "EXT": "y",
+  "NEU": "y",
+  "AGR": "n",
+  "CON": "y",
+  "OPN": "y",
+  "reason": "The writer is articulate, self-reflective, and analytical about social institutions, demonstrating high openness and conscientiousness alongside critical attitudes toward others."
+ }
+}
