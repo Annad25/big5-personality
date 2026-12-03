@@ -81,6 +81,12 @@ python -m src.evaluate                       # results/metrics.json
 python -m src.report_table                   # results/results_table.md
 ```
 
+Free models via OpenRouter: put `OPENROUTER_API_KEY` in `.env` (or a Kaggle secret) and use
+`--provider openrouter --model openai/gpt-oss-120b:free` (any id ending in `:free` from
+openrouter.ai/models). Free models have per-minute and per-day request caps; the run resumes from the
+cache, so rerun it the next day if it stops. For the cost column, `src/config.py` prices the paid
+version of the same model.
+
 Optional second LLM: `--provider groq --model openai/gpt-oss-120b` (free tier ≈ 200K tokens/day, about 140 essays;
 use `--max-calls` and rerun the next day: cached answers are never re-requested).
 

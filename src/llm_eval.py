@@ -1,6 +1,6 @@
 """Step 3: a large LLM used as-is (prompt only, no training).
 
-Providers: gemini (Google AI Studio, google-genai SDK), groq (OpenAI-compatible), mock (tests).
+Providers: gemini (Google AI Studio, google-genai SDK), openrouter and groq (OpenAI-compatible), mock (tests).
 Every response is cached on disk under cache/llm/<provider>/<model>/<prompt>/run<k>/<AUTHID>.json,
 so a rerun never spends quota twice and a stopped run resumes where it left off.
 
@@ -13,6 +13,7 @@ CLI:
     python -m src.llm_eval run --provider gemini --model <id> --source dev --limit 20   # plumbing check on train
     python -m src.llm_eval run --provider gemini --model <id> --run 1                 # full subset
     python -m src.llm_eval run --provider gemini --model <id> --run 2                 # consistency run
+    python -m src.llm_eval run --provider openrouter --model openai/gpt-oss-120b:free --run 1 --rpm 15
 """
 from __future__ import annotations
 
@@ -146,40 +147,81 @@ class GeminiProvider:
         return text, Usage(inp, out, think, out + think)  # thinking tokens are billed as output
 
 
-class GroqProvider:
-    name = "groq"
+class OpenAICompatProvider:
+    """Any OpenAI-compatible chat API (Groq, OpenRouter).
 
-    def __init__(self, model_id: str, temperature: float, reasoning_effort: str | None = "low"):
+    Asks for a strict JSON schema first. If the model rejects that (HTTP 400), falls back to
+    plain JSON mode, then to no response_format at all (the prompt already asks for JSON and
+    the parser is strict, so a bad answer is still caught and counted as invalid).
+    """
+    name = "openai_compat"
+    base_url = ""
+    key_env = ""
+
+    def __init__(self, model_id: str, temperature: float, reasoning_effort: str | None = None):
         from openai import OpenAI
 
-        key = os.environ.get("GROQ_API_KEY")
+        key = os.environ.get(self.key_env)
         if not key:
-            raise RuntimeError("GROQ_API_KEY is not set (put it in .env or a Kaggle secret)")
-        self.client = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1")
+            raise RuntimeError(f"{self.key_env} is not set (put it in .env or a Kaggle secret)")
+        self.client = OpenAI(api_key=key, base_url=self.base_url)
         self.model_id, self.temperature, self.reasoning_effort = model_id, temperature, reasoning_effort
-        self.fmt = {"type": "json_schema", "json_schema": {"name": "big_five", "schema": JSON_SCHEMA, "strict": True}}
+        self.formats = [
+            {"type": "json_schema", "json_schema": {"name": "big_five", "schema": JSON_SCHEMA, "strict": True}},
+            {"type": "json_object"},
+            None,
+        ]
 
-    def call(self, system: str, user: str) -> tuple[str, Usage]:
-        kw = dict(model=self.model_id, temperature=self.temperature,
-                  messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                  response_format=self.fmt)
+    def _extra(self, kw: dict) -> None:
         if self.reasoning_effort:
             kw["reasoning_effort"] = self.reasoning_effort
-        try:
-            r = self.client.chat.completions.create(**kw)
-        except Exception as e:
-            if status_of(e) == 400 and self.fmt["type"] == "json_schema":
-                print("[llm] json_schema rejected; falling back to json_object for this and later calls")
-                self.fmt = {"type": "json_object"}
-                kw["response_format"] = self.fmt
+
+    def call(self, system: str, user: str) -> tuple[str, Usage]:
+        while True:
+            kw = dict(model=self.model_id, temperature=self.temperature,
+                      messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+            if self.formats[0] is not None:
+                kw["response_format"] = self.formats[0]
+            self._extra(kw)
+            try:
                 r = self.client.chat.completions.create(**kw)
-            else:
+                break
+            except Exception as e:
+                if status_of(e) == 400 and len(self.formats) > 1:
+                    print(f"[llm] request rejected with response_format={self.formats[0] and self.formats[0]['type']}"
+                          f" ({str(e)[:200]}); trying the next format for this and later calls")
+                    self.formats.pop(0)
+                    continue
                 raise
         u = r.usage
         details = getattr(u, "completion_tokens_details", None)
         reasoning = getattr(details, "reasoning_tokens", 0) or 0
-        return r.choices[0].message.content or "", Usage(u.prompt_tokens, u.completion_tokens, reasoning,
-                                                         u.completion_tokens)
+        inp = getattr(u, "prompt_tokens", 0) or 0
+        out = getattr(u, "completion_tokens", 0) or 0
+        text = r.choices[0].message.content if r.choices else ""
+        return text or "", Usage(inp, out, reasoning, out)  # completion tokens already include reasoning
+
+
+class GroqProvider(OpenAICompatProvider):
+    name = "groq"
+    base_url = "https://api.groq.com/openai/v1"
+    key_env = "GROQ_API_KEY"
+
+
+class OpenRouterProvider(OpenAICompatProvider):
+    """OpenRouter. Free models end in ':free', e.g. 'openai/gpt-oss-120b:free' (see openrouter.ai/models?q=free).
+
+    `require_parameters` makes OpenRouter route only to hosts that honour response_format/temperature.
+    """
+    name = "openrouter"
+    base_url = "https://openrouter.ai/api/v1"
+    key_env = "OPENROUTER_API_KEY"
+
+    def _extra(self, kw: dict) -> None:
+        extra = {"provider": {"require_parameters": "response_format" in kw}}
+        if self.reasoning_effort:
+            extra["reasoning"] = {"effort": self.reasoning_effort}
+        kw["extra_body"] = extra
 
 
 def make_provider(a):
@@ -190,7 +232,9 @@ def make_provider(a):
     if a.provider == "gemini":
         return GeminiProvider(a.model, a.temperature)
     if a.provider == "groq":
-        return GroqProvider(a.model, a.temperature, a.reasoning_effort or None)
+        return GroqProvider(a.model, a.temperature, "low" if a.reasoning_effort is None else (a.reasoning_effort or None))
+    if a.provider == "openrouter":
+        return OpenRouterProvider(a.model, a.temperature, a.reasoning_effort or None)
     raise SystemExit(f"unknown provider {a.provider}")
 
 
@@ -374,7 +418,7 @@ def main(argv=None):
     s.add_argument("--n", type=int, default=200)
     s.add_argument("--force", action="store_true")
     r = sub.add_parser("run")
-    r.add_argument("--provider", choices=["gemini", "groq", "mock"], default="gemini")
+    r.add_argument("--provider", choices=["gemini", "openrouter", "groq", "mock"], default="gemini")
     r.add_argument("--model", default=None, help="exact model id from the provider console")
     r.add_argument("--prompt", default="v1")
     r.add_argument("--run", type=int, default=1)
@@ -385,7 +429,8 @@ def main(argv=None):
     r.add_argument("--max-calls", type=int, default=None, help="budget guard: max API calls this invocation")
     r.add_argument("--rpm", type=float, default=10.0, help="requests per minute (check the live limit)")
     r.add_argument("--temperature", type=float, default=0.0)
-    r.add_argument("--reasoning-effort", default="low", help="groq gpt-oss only; '' to omit")
+    r.add_argument("--reasoning-effort", default=None,
+                   help="low|medium|high for reasoning models (default: low on groq, unset elsewhere); '' to omit")
     r.add_argument("--dry-run", action="store_true", help="mock client, no API calls")
     a = p.parse_args(argv)
     try:

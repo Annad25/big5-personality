@@ -83,3 +83,39 @@ def test_thresholds_in_grid():
     th = tune_thresholds(y, p)
     assert set(th) == set(C.TRAITS)
     assert all(0.3 <= v["threshold"] <= 0.7 for v in th.values())
+
+
+class _Err(Exception):
+    status_code = 400
+
+
+class _FakeCompletions:
+    """Rejects json_schema, accepts json_object; records requests."""
+    def __init__(self):
+        self.requests = []
+
+    def create(self, **kw):
+        from types import SimpleNamespace as NS
+
+        self.requests.append(kw)
+        if kw.get("response_format", {}).get("type") == "json_schema":
+            raise _Err("json_schema not supported")
+        msg = NS(content='{"EXT":"y","NEU":"n","AGR":"y","CON":"n","OPN":"y","reason":"x"}')
+        usage = NS(prompt_tokens=100, completion_tokens=20, completion_tokens_details=None)
+        return NS(choices=[NS(message=msg)], usage=usage)
+
+
+def test_openrouter_format_fallback(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    prov = L.OpenRouterProvider("openai/gpt-oss-120b:free", 0.0)
+    fake = _FakeCompletions()
+    prov.client = NS(chat=NS(completions=fake))
+    text, usage = prov.call("sys", "user")
+    assert L.parse_response(text)["EXT"] == "y"
+    assert usage.input_tokens == 100 and usage.billable_output_tokens == 20
+    assert [r["response_format"]["type"] for r in fake.requests] == ["json_schema", "json_object"]
+    assert fake.requests[-1]["extra_body"]["provider"]["require_parameters"] is True
+    prov.call("sys", "user")  # later calls go straight to the format that worked
+    assert fake.requests[-1]["response_format"]["type"] == "json_object" and len(fake.requests) == 3
